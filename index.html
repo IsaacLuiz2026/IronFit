@@ -436,7 +436,7 @@
               <li>Cardio</li>
               <li>Banho</li>
             </ul>
-            <a href="#contact" class="botao-subscribe">ASSINAR</a>
+            <button class="botao-subscribe">ASSINAR</button>
           </div>
           <div class="card familia">
             <h3 class="nome-plano">FAMÍLIA</h3>
@@ -446,7 +446,7 @@
               <li>Personal trainer</li>
               <li>Benefícios do plano básico</li>
             </ul>
-            <a href="#contact" class="botao-subscribe">ASSINAR</a>
+            <button class="botao-subscribe">ASSINAR</button>
           </div>
           <div class="card">
             <h3 class="nome-plano">PREMIUM</h3>
@@ -457,7 +457,7 @@
               <li>Personal trainer</li>
               <li>Benefícios do plano básico</li>
             </ul>
-            <a href="#contact" class="botao-subscribe">ASSINAR</a>
+            <button class="botao-subscribe">ASSINAR</button>
           </div>
         </div>
       </section>
@@ -501,6 +501,12 @@
     <script>
       const year = new Date().getFullYear();
       document.getElementById("year").innerText = year;
+
+      document.querySelectorAll(".botao-subscribe").forEach((element) => {
+        element.addEventListener("click", (event) =>
+          alert("Assinatura realizada!!"),
+        );
+      });
     </script>
   </body>
 </html>

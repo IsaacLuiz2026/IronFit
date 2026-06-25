@@ -355,8 +355,92 @@
       }
 
       @media (max-width: 600px) {
-        header > nav {
+        .opened {
+          height: 100vh;
+          width: 100vw;
+
+          position: fixed;
+          top: 0;
+          left: 0;
+
+          justify-content: start;
+          flex-direction: column;
+
+          padding: 0px;
+        }
+
+        .closed {
+          width: 100vw;
+          height: 10vh;
+
+          position: fixed;
+          top: 0;
+          left: 0;
+
+          justify-content: start;
+          flex-direction: column;
+
+          padding: 0px;
+        }
+
+        header > nav ul {
+          flex-direction: column;
+        }
+
+        header > nav ul li {
+          font-size: 25px;
+
+          margin-bottom: 80px;
+        }
+
+        .opened .menu,
+        .closed .menu {
+          background-color: transparent;
+
+          height: 20vh;
+          width: auto;
+
+          display: flex;
+          gap: 20px;
+
+          position: static;
+        }
+
+        .toggle-menu {
+          display: flex;
+          flex-direction: column;
+
+          gap: 6px;
+          margin-top: 27px;
+        }
+
+        .toggle-menu div {
+          background-color: #fff;
+
+          width: 30px;
+          height: 3px;
+        }
+
+        .opened nav {
+          background-color: transparent;
+
+          height: 80vh;
+          width: auto;
+
+          position: static;
+
+          justify-content: center;
+          align-items: center;
+
+          margin-top: 150px;
+        }
+
+        .closed nav {
           display: none;
+        }
+
+        .logo {
+          margin-top: 20px;
         }
 
         #home {
@@ -392,8 +476,15 @@
     </style>
   </head>
   <body>
-    <header>
-      <div class="logo">IRON<span class="logo2">FIT</span></div>
+    <header class="closed">
+      <div class="menu">
+        <div class="toggle-menu">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <div class="logo">IRON<span class="logo2">FIT</span></div>
+      </div>
       <nav>
         <ul>
           <li><a href="#home">Início</a></li>
@@ -511,6 +602,27 @@
           alert("Assinatura realizada!!"),
         );
       });
+    </script>
+
+    <script>
+      const toggleMenu = document.querySelector(".toggle-menu");
+      const header = document.querySelector("header");
+
+      const headerClassList = header.classList;
+      toggleMenu.addEventListener("click", swapMenu);
+
+      const menuList = document.querySelectorAll("nav ul li");
+      menuList.forEach((element) => {
+        element.addEventListener("click", swapMenu);
+      });
+
+      function swapMenu(event) {
+        if (headerClassList.contains("opened")) {
+          headerClassList.replace("opened", "closed");
+        } else {
+          headerClassList.replace("closed", "opened");
+        }
+      }
     </script>
   </body>
 </html>
